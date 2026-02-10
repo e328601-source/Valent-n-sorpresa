@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+            font-family: 'Pacifico', cursive, sans-serif;
+            overflow: hidden;
+        }
+
+        .petalo {
+            position: absolute;
+            top: -10%;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            z-index: 10;
+            border: 2px solid #ff4d6d;
+        }
+
+        .gif-container img { 
+            width: 100%; 
+            max-height: 250px; 
+            object-fit: contain; 
+            border-radius: 15px; 
+        }
+
+        h1 { color: #d63384; font-size: 1.8rem; margin: 15px 0; }
+        p { color: #555; font-size: 1.1rem; font-family: 'Arial', sans-serif; }
+
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        #si { background: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        #no { background: #888; color: white; position: relative; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <div class="gif-container">
+            <img id="imagen" src="https://images3.memedroid.com/images/UPLOADED689/616f393894761.jpeg" alt="Gatito tierno">
+        </div>
+        <h1 id="titulo">¿Quieres ser mi San Valentín? ❤️</h1>
+        <p id="mensaje">Prometo que no te faltarán risas (y comida).</p>
+        
+        <div class="btn-container">
+            <button id="si">¡SÍ, ACEPTO!</button>
+            <button id="no">No...</button>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('no');
+        const btnSi = document.getElementById('si');
+        const titulo = document.getElementById('titulo');
+        const mensaje = document.getElementById('mensaje');
+        const imagen = document.getElementById('imagen');
+
+        const moverBotonNo = () => {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 20);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        };
+
+        btnNo.addEventListener('mouseover', moverBotonNo);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moverBotonNo();
+        });
+
+        btnSi.addEventListener('click', () => {
+            titulo.innerHTML = "¡Sabía que dirías que sí! 🥰";
+            mensaje.innerHTML = "Nos vemos el 14. ¡Te quiero mucho!";
+            // Cambia a un gif de gatitos celebrando
+            imagen.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXpueGszbmZ4M25yeGZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbMvXmMC1X2v8B/giphy.gif";
+            btnNo.style.display = 'none';
+            
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.classList.add('petalo');
+            petalo.innerHTML = '❤️';
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petalo.style.opacity = Math.random();
+            document.body.appendChild(petalo);
+            setTimeout(() => { petalo.remove(); }, 5000);
+        }
+        setInterval(crearPetalo, 300);
+    </script>
+</body>
+</html>
